@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "release_id": "LIA-20261203-040040-AUTO",
-  "source_manifest_sha256": "69ca1efe5e3c8c7650ce93569b4341f54039b2ca1dc78b5b22838eef9fdee538",
-  "export_manifest_sha256": "3b9b45aa0a2548a34d5c5a5ad42dee5f4c9b1b2c80a45e6fd4dffb04a86fa81a",
-  "generated_at": "2026-12-03T04:00:41+09:00",
+  "release_id": "LIA-20261204-040029-AUTO",
+  "source_manifest_sha256": "ab74f6afa92a2305a92dbbb7690783124d051a9212de7e37761df444f00aaf24",
+  "export_manifest_sha256": "f296f651c770c5dd429ed6b97ed921d01c49db88fce3c6456c2c8ab05872b600",
+  "generated_at": "2026-12-04T04:00:30+09:00",
   "facet_counts": {
     "general": 241,
     "prompts": 157,
-    "video_generation": 140
+    "video_generation": 141
   },
   "category_counts": {
     "production": 276,
@@ -30,6 +30,52 @@
     "utility": "유틸리티·서비스"
   },
   "cards": [
+    {
+      "schema_version": 2,
+      "public_id": "CR-20261204-0001",
+      "title": "AI 애니메이션 제작 참고 도구 15선",
+      "types": [
+        "community_post",
+        "resource_list",
+        "video_style",
+        "workflow"
+      ],
+      "tags": [
+        "animation",
+        "blender",
+        "claude",
+        "comfyui",
+        "design",
+        "excalidraw",
+        "hyperframes",
+        "remotion",
+        "threejs",
+        "video"
+      ],
+      "macro_tags": [],
+      "category_tags": [],
+      "summary": "게시자가 소개한 AI 애니메이션·디자인 도구 15선: Excalidraw 스토리보드 화이트보드, Hallmark 에이전트 디자인 지침, unslop 인터페이스 시각 개선, mg-styles-15 모션그래픽 사례, papercraft 종이 공예 스타일, anidoodle 손그림 애니메이션, Three.js 웹 3D, MCP for Blender 에이전트 연동, ComfyUI 노드 기반 생성, rembg 배경 제거, Real-ESRGAN 업스케일, Lottie 웹 애니메이션 재생, Remotion React 영상, HyperFrames HTML 기반 영상, Open Design 로컬 우선 디자인 스튜디오. 도구 설명과 별 개수는 게시자 주장으로 각각의 주소·기능·라이선스·인기도를 독립 검증하지 않았고 영상 전체는 확인하지 않았다.",
+      "facets": {
+        "prompt": false,
+        "video_generation": true
+      },
+      "prompt": {
+        "status": "not_applicable",
+        "text": null
+      },
+      "visual": {
+        "kind": "thumbnail",
+        "src": "assets/0555ad1b0cfd317162774e96bb81e92228aa31a810e8e77d941444b40cb82047.webp",
+        "alt": "AI 애니메이션 제작 참고 도구 15선"
+      },
+      "source": {
+        "platform": "x",
+        "url": "https://x.com/aikangarooking/status/2128327412958273636"
+      },
+      "captured_at": "2026-12-04T01:10:02+09:00",
+      "category": "utility",
+      "published_at": null
+    },
     {
       "schema_version": 2,
       "public_id": "CR-20261126-0002",
