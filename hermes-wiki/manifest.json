@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "release_id": "LIA-20261203-040040-AUTO",
-  "card_count": 480,
+  "release_id": "LIA-20261204-040029-AUTO",
+  "card_count": 481,
   "facet_counts": {
     "general": 241,
     "prompts": 157,
-    "video_generation": 140
+    "video_generation": 141
   },
   "source_manifest": [
     {
@@ -1927,10 +1927,14 @@
     {
       "id": "CR-20261126-0002",
       "hash": "91e8908ca18eda9dbac54a86db0bcdce3e46348e3cf8f7f80408942a3c173d79"
+    },
+    {
+      "id": "CR-20261204-0001",
+      "hash": "c9c5bf70f4b0d08a7dd0ab92600b19fd170b071dd70abb616fb1c349f5e68649"
     }
   ],
-  "source_manifest_sha256": "69ca1efe5e3c8c7650ce93569b4341f54039b2ca1dc78b5b22838eef9fdee538",
-  "export_manifest_sha256": "3b9b45aa0a2548a34d5c5a5ad42dee5f4c9b1b2c80a45e6fd4dffb04a86fa81a",
+  "source_manifest_sha256": "ab74f6afa92a2305a92dbbb7690783124d051a9212de7e37761df444f00aaf24",
+  "export_manifest_sha256": "f296f651c770c5dd429ed6b97ed921d01c49db88fce3c6456c2c8ab05872b600",
   "files": [
     {
       "path": "assets/0069be87fd0f74b6c97c3179cfa25654d20950f962b2aafd6767cc28f851d88e.png",
@@ -1971,6 +1975,11 @@
       "path": "assets/04033cdd0f1c797f5bd63007b6e57b8ce3e05f7f157926150545519537a31c59.png",
       "sha256": "04033cdd0f1c797f5bd63007b6e57b8ce3e05f7f157926150545519537a31c59",
       "size": 21026
+    },
+    {
+      "path": "assets/0555ad1b0cfd317162774e96bb81e92228aa31a810e8e77d941444b40cb82047.webp",
+      "sha256": "0555ad1b0cfd317162774e96bb81e92228aa31a810e8e77d941444b40cb82047",
+      "size": 157252
     },
     {
       "path": "assets/066b445d4ca52c8396210052283c18df1ba5e8dd390a29b0834bf95306b29121.jpg",
@@ -4239,8 +4248,8 @@
     },
     {
       "path": "data/latest.json",
-      "sha256": "afe7a23f43a36ec15e3aecb79f6ce42176205e2ec8e29060abfa1b601414ddba",
-      "size": 761914
+      "sha256": "44ee776d3e8e2b889e12076024d7fe7f1c870de809e790f10fa3d819e04943ef",
+      "size": 763829
     },
     {
       "path": "index.html",
@@ -4258,5 +4267,5 @@
       "size": 2765
     }
   ],
-  "bundle_sha256": "fae5a27eadc2ff233480676f7dd943052792bdc9da1a509932786f0c0235a9fb"
+  "bundle_sha256": "09ce9324b907f7b7ebfcb822a97f62cdaa68769bdaff199ad159244da2e1be8a"
 }
