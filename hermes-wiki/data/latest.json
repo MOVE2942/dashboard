@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "release_id": "LIA-20261204-040029-AUTO",
+  "release_id": "LIA-20261205-040024-AUTO",
   "source_manifest_sha256": "ab74f6afa92a2305a92dbbb7690783124d051a9212de7e37761df444f00aaf24",
   "export_manifest_sha256": "f296f651c770c5dd429ed6b97ed921d01c49db88fce3c6456c2c8ab05872b600",
-  "generated_at": "2026-12-04T04:00:30+09:00",
+  "generated_at": "2026-12-05T04:00:26+09:00",
   "facet_counts": {
     "general": 241,
     "prompts": 157,
