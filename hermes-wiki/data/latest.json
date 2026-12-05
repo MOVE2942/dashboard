@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "release_id": "LIA-20261205-040024-AUTO",
-  "source_manifest_sha256": "ab74f6afa92a2305a92dbbb7690783124d051a9212de7e37761df444f00aaf24",
-  "export_manifest_sha256": "f296f651c770c5dd429ed6b97ed921d01c49db88fce3c6456c2c8ab05872b600",
-  "generated_at": "2026-12-05T04:00:26+09:00",
+  "release_id": "LIA-20261206-040027-AUTO",
+  "source_manifest_sha256": "cee0ae9b5482ed1743d067a1b6eaaf38dd4429b39a690a9ec9718e81c1ee4c59",
+  "export_manifest_sha256": "b30919470a725698d115155a4eb5814ead1f3aae6bd661508e47ff6352c6f400",
+  "generated_at": "2026-12-06T04:00:29+09:00",
   "facet_counts": {
-    "general": 241,
-    "prompts": 157,
-    "video_generation": 141
+    "general": 242,
+    "prompts": 158,
+    "video_generation": 142
   },
   "category_counts": {
     "production": 276,
@@ -30,6 +30,87 @@
     "utility": "유틸리티·서비스"
   },
   "cards": [
+    {
+      "schema_version": 2,
+      "public_id": "CR-20261205-0002",
+      "title": "제미나이·그록 수영복 이미지와 영상 생성 실험",
+      "types": [
+        "community_post",
+        "video_prompt",
+        "workflow"
+      ],
+      "tags": [
+        "ai-image",
+        "ai-video",
+        "gemini",
+        "grok",
+        "photography",
+        "prompt",
+        "swimwear"
+      ],
+      "macro_tags": [],
+      "category_tags": [],
+      "summary": "작성자는 Gemini Pro로 수영복 화보 이미지를 만들고 Grok으로 영상화하며 생성 가능 범위를 실험했다고 설명한다. 본문에는 스튜디오 조명·전신 세로 구도·인물 특성·체형·의상 구조·제외 요소를 나누어 기술한 프롬프트와 게시자의 해석이 수록되어 있다. 새 대화에서 생성 결과가 달라질 수 있다고 작성자는 말한다. 가중치 표기가 특정 서비스에서 실제 수치대로 작동하는지 및 이미지·영상 품질은 검증되지 않았다. 첨부 영상 전체는 확인하지 않았다.",
+      "facets": {
+        "prompt": true,
+        "video_generation": true
+      },
+      "prompt": {
+        "status": "unavailable",
+        "text": null
+      },
+      "visual": {
+        "kind": "thumbnail",
+        "src": "assets/9a2bfaf301580f4d1358189844cd1799ff7e7290fc24b0e47dcacb50b4a92bba.webp",
+        "alt": "제미나이·그록 수영복 이미지와 영상 생성 실험"
+      },
+      "source": {
+        "platform": "other",
+        "url": "https://arca.live/b/aireal/159984102"
+      },
+      "captured_at": "2026-12-05T15:21:01+09:00",
+      "category": "utility",
+      "published_at": null
+    },
+    {
+      "schema_version": 2,
+      "public_id": "CR-20261205-0001",
+      "title": "지식경영디자이너 카빙쌤 — 지식 포스팅·강의 구독 플랫폼 사례",
+      "types": [
+        "community_post",
+        "workflow"
+      ],
+      "tags": [
+        "네이버프리미엄콘텐츠",
+        "온라인강의",
+        "유료구독",
+        "지식플랫폼",
+        "콘텐츠비즈니스"
+      ],
+      "macro_tags": [],
+      "category_tags": [],
+      "summary": "네이버 프리미엄콘텐츠의 카빙쌤 채널은 AI 활용, 영상 제작, 특강 다시보기 등 무료·유료 지식 콘텐츠를 게시하고 월 구독 이용권을 제공한다. 공개 페이지에는 평균 주 1회 업데이트 및 월 4,900원 이용권이 표시되고 카테고리·재생목록과 개별 콘텐츠 미리보기를 제공한다. 잠긴 본문은 확인하지 않았다. 사용자는 특정 채널뿐 아니라 지식 포스팅과 강의를 제공하는 플랫폼 운영 자체를 장기 목표로 삼고자 한다. 유료 전환율, 매출, 강의 제공 범위와 플랫폼 수수료는 확인하지 않았다.",
+      "facets": {
+        "prompt": false,
+        "video_generation": false
+      },
+      "prompt": {
+        "status": "not_applicable",
+        "text": null
+      },
+      "visual": {
+        "kind": "thumbnail",
+        "src": "assets/cb38459f2768a791f60602fba31579198474654773de3bcd492ae638cfee8125.jpg",
+        "alt": "지식경영디자이너 카빙쌤 — 지식 포스팅·강의 구독 플랫폼 사례"
+      },
+      "source": {
+        "platform": "other",
+        "url": "https://contents.premium.naver.com/carvingssam/carvingssamschool"
+      },
+      "captured_at": "2026-12-05T11:46:41+09:00",
+      "category": "utility",
+      "published_at": null
+    },
     {
       "schema_version": 2,
       "public_id": "CR-20261204-0001",
