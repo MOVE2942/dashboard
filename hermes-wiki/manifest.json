@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "release_id": "LIA-20261214-040005-AUTO",
+  "release_id": "LIA-20261215-040022-AUTO",
   "card_count": 483,
   "facet_counts": {
     "general": 242,
@@ -4266,7 +4266,7 @@
     },
     {
       "path": "data/latest.json",
-      "sha256": "e2cb2312122b2f737d8b541a5116e3e1825c1f63bd849b56f7afbefe82a3455b",
+      "sha256": "9241af2b3ec8f75f9f17acedecb6f89bd67963e1cb10005ef855893d87db165a",
       "size": 767353
     },
     {
@@ -4285,5 +4285,5 @@
       "size": 2765
     }
   ],
-  "bundle_sha256": "74d35d342476afab03e7d8c29cc95d85a654d971e8ac4e6ad4f2fb0543d3a024"
+  "bundle_sha256": "1265e7590bce4a94be1001e6b8a59a415534a9fc59e40601307a05fa4a81f226"
 }
