@@ -666,7 +666,7 @@
     }
     .engine-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       background: #0a0e14;
       padding: 6px;
@@ -964,7 +964,7 @@
         <div class="panel-header">
           <div>
             <h2 class="panel-title">👥 목소리 샘플 라이브러리</h2>
-            <div class="panel-sub">4개 엔진이 공통으로 참조하는 단일 음성 저장소</div>
+            <div class="panel-sub">TTS 엔진이 공통으로 참조하는 단일 음성 저장소</div>
           </div>
           <span class="badge-ver" id="voice-count-badge">0개 등록</span>
         </div>
@@ -1041,62 +1041,47 @@
           </div>
         </div>
 
-        <!-- Engine 2: CosyVoice 2 Parameters -->
-        <div id="params-cosyvoice" class="engine-params" style="display: none;">
+        <!-- Engine 2: VoxCPM 2 Parameters -->
+        <div id="params-voxcpm" class="engine-params" style="display: none;">
           <div class="model-spec-badge">
-            <span>🤖 엔진 모델:</span> <strong>Alibaba Tongyi CosyVoice2-0.5B (Instruction-Tuned)</strong>
+            <span>🤖 엔진 모델:</span> <strong>OpenBMB VoxCPM 2 (2B Tokenizer-Free · 48kHz · 30개 언어)</strong>
           </div>
           <div class="param-group">
             <div class="param-label">
-              <span>감정 / 연기 스타일 지시문 (Instruction)</span>
+              <span>합성 모드 (Generation Mode)</span>
             </div>
-            <input type="text" id="cosy-prompt" value="[차분하고 진지한 어조로 말한다]" placeholder="[감정이나 어조를 대괄호 안에 작성]">
-            <div class="emotion-grid">
-              <button class="btn-emotion active" onclick="setCosyPrompt('[차분하고 진지한 어조로 말한다]', this)">🧘 차분/진지</button>
-              <button class="btn-emotion" onclick="setCosyPrompt('[밝고 명랑하며 활기찬 안내원의 목소리로 말한다]', this)">📢 활기찬 안내</button>
-              <button class="btn-emotion" onclick="setCosyPrompt('[격정적이고 분노에 차서 강하게 호통치듯 말한다]', this)">🔥 격정/분노</button>
-              <button class="btn-emotion" onclick="setCosyPrompt('[슬픔에 잠겨 울먹이며 속삭이듯 말한다]', this)">💧 속삭임/슬픔</button>
-              <button class="btn-emotion" onclick="setCosyPrompt('[호들갑을 떨며 장난기 넘치고 흥분된 목소리로 말한다]', this)" style="grid-column: span 2;">🤡 호들갑/장난기</button>
-            </div>
-          </div>
-          <div class="param-group">
-            <div class="param-label">
-              <span>발화 속도 (Speed)</span>
-              <span class="param-val" id="cosy-speed-val">1.0x</span>
-            </div>
-            <input type="range" id="cosy-speed" min="0.6" max="1.6" step="0.05" value="1.0">
-          </div>
-        </div>
-
-        <!-- Engine 3: F5-TTS Parameters -->
-        <div id="params-f5tts" class="engine-params" style="display: none;">
-          <div class="model-spec-badge">
-            <span>🤖 엔진 모델:</span> <strong>SWivid F5-TTS (Diffusion Transformer DiT + Vocos)</strong>
-          </div>
-          <div class="param-group">
-            <div class="param-label">
-              <span>추론 단계 수 (NFE Steps)</span>
-              <span class="param-val" id="f5-nfe-val">32 (Balanced)</span>
-            </div>
-            <select id="f5-nfe">
-              <option value="16">16 Steps (초고속 생성 - Fast)</option>
-              <option value="32" selected>32 Steps (표준 권장 - Balanced)</option>
-              <option value="64">64 Steps (고품질 정밀 생성 - High-Quality)</option>
+            <select id="vox-mode" onchange="updateActiveVoiceDisplays()">
+              <option value="controllable" selected>🎯 제어형 복제 (샘플 목소리 + 감정/스타일 제어 - 권장)</option>
+              <option value="ultimate">💎 초정밀 복제 (샘플 + Whisper 자동 대본 이어쓰기)</option>
+              <option value="design">✨ 보이스 디자인 (샘플 없이 텍스트 설명으로 새 목소리 창조)</option>
             </select>
           </div>
           <div class="param-group">
             <div class="param-label">
-              <span>CFG 가이던스 강도 (Classifier-Free Guidance)</span>
-              <span class="param-val" id="f5-cfg-val">2.0</span>
+              <span>감정 / 스타일 또는 보이스 디자인 설명 (Prompt)</span>
             </div>
-            <input type="range" id="f5-cfg" min="1.0" max="3.5" step="0.1" value="2.0">
+            <input type="text" id="vox-style" value="차분하고 또렷한 아나운서 톤" placeholder="원하는 어조, 속도, 또는 새 목소리 특징을 설명하세요">
+            <div class="emotion-grid">
+              <button class="btn-emotion active" onclick="setVoxStyle('차분하고 또렷한 아나운서 톤, 자연스러운 호흡', this)">🧘 차분/내레이션</button>
+              <button class="btn-emotion" onclick="setVoxStyle('밝고 명랑하며 활기찬 목소리, 약간 빠르게', this)">📢 밝고 활기찬</button>
+              <button class="btn-emotion" onclick="setVoxStyle('진지하고 무게감 있는 어조, 힘 있는 발음', this)">🔥 진지/강조</button>
+              <button class="btn-emotion" onclick="setVoxStyle('따뜻하고 부드러운 어조, 감성적이고 천천히', this)">💧 따뜻/감성</button>
+              <button class="btn-emotion" onclick="setVoxStyle('중후하고 신뢰감 있는 40대 한국인 남성 다큐멘터리 내레이터', this)" style="grid-column: span 2;">✨ 보이스 디자인 예시 (새 목소리 창조)</button>
+            </div>
           </div>
           <div class="param-group">
             <div class="param-label">
-              <span>발화 속도 (Speed)</span>
-              <span class="param-val" id="f5-speed-val">1.0x</span>
+              <span>CFG 가이던스 강도 (Classifier-Free Guidance)</span>
+              <span class="param-val" id="vox-cfg-val">2.0</span>
             </div>
-            <input type="range" id="f5-speed" min="0.6" max="1.6" step="0.05" value="1.0">
+            <input type="range" id="vox-cfg" min="1.0" max="3.0" step="0.1" value="2.0">
+          </div>
+          <div class="param-group">
+            <div class="param-label">
+              <span>디퓨전 추론 스텝 (Inference Timesteps)</span>
+              <span class="param-val" id="vox-steps-val">10</span>
+            </div>
+            <input type="range" id="vox-steps" min="4" max="25" step="1" value="10">
           </div>
         </div>
 
@@ -1233,16 +1218,10 @@
             <span class="tab-badge">TTS</span>
           </button>
 
-          <button class="tab-btn" id="tab-cosyvoice" onclick="selectEngine('cosyvoice')">
-            <span style="font-size: 1.25rem;">🎭</span>
-            <span>CosyVoice 2</span>
-            <span class="tab-badge">TTS</span>
-          </button>
-
-          <button class="tab-btn" id="tab-f5tts" onclick="selectEngine('f5tts')">
-            <span style="font-size: 1.25rem;">⚡</span>
-            <span>F5-TTS</span>
-            <span class="tab-badge">TTS</span>
+          <button class="tab-btn" id="tab-voxcpm" onclick="selectEngine('voxcpm')">
+            <span style="font-size: 1.25rem;">✨</span>
+            <span>VoxCPM 2</span>
+            <span class="tab-badge">TTS · 48kHz</span>
           </button>
 
           <button class="tab-btn" id="tab-rvc" onclick="selectEngine('rvc')">
@@ -1404,9 +1383,8 @@
     }
     bindSlider("cb-exagg", "cb-exagg-val");
     bindSlider("cb-temp", "cb-temp-val");
-    bindSlider("cosy-speed", "cosy-speed-val", "x");
-    bindSlider("f5-cfg", "f5-cfg-val");
-    bindSlider("f5-speed", "f5-speed-val", "x");
+    bindSlider("vox-cfg", "vox-cfg-val");
+    bindSlider("vox-steps", "vox-steps-val");
     bindSlider("rvc-pitch", "rvc-pitch-val", " 반음");
     bindSlider("rvc-index", "rvc-index-val");
 
@@ -1418,9 +1396,8 @@
     });
 
     const ENGINE_SAMPLES = {
-      chatterbox: "안녕하십니까, 올인원 인공지능 오디오 스튜디오입니다. 오늘은 날씨가 정말 화창한데요, 즐거운 하루 보내고 계신가요?\n___\n쉼표를 넣으면 자연스러운 호흡이 들어가며, 언더바 3개를 넣으면 이렇게 장면 전환 묵음이 삽입됩니다.",
-      cosyvoice: "[호들갑을 떨며 장난기 넘치고 흥분된 목소리로]\n와, 대박! 진짜로 이게 한 번에 생성된다고? 말도 안 돼, 완전 신기하잖아!\n___\n[차분하고 진지한 어조로]\n네, 감정 지시문과 다중 대본 구분자를 통해 생생한 연기 톤을 연출할 수 있습니다.",
-      f5tts: "인공지능 기반 음성 합성 기술은 나날이 발전하고 있습니다. F5-TTS 엔진은 빠른 생성 속도와 높은 음질을 보장합니다.\n___\nDiffusion Transformer 아키텍처를 기반으로 다국어 및 전문 내레이션을 군더더기 없이 정밀하게 렌더링합니다."
+      chatterbox: "안녕하십니까, 올인원 인공지능 오디오 스튜디오입니다. 오늘은 날씨가 정말 화창한데요, 즐거운 하루 보내고 계신가요?\n___\n쉼표를 넣으면 자연스러운 호흡이 들어가며, 언더바 3개를 넣으면 이렇게 개별 파일로 분할 저장됩니다.",
+      voxcpm: "안녕하세요, 새롭게 업그레이드된 복스씨피엠 투 엔진입니다. 사십팔 킬로헤르츠 스튜디오 음질로 생생한 한국어 내레이션을 생성합니다.\n___\n좌측 스타일 프롬프트로 감정과 속도를 자유롭게 조절하고, 보이스 디자인 모드로 완전히 새로운 목소리도 창조할 수 있습니다."
     };
 
     function loadEngineSampleScript() {
@@ -1469,7 +1446,7 @@
       }
 
       const prev = activeEngine;
-      const names = { chatterbox: "Chatterbox", cosyvoice: "CosyVoice 2", f5tts: "F5-TTS", rvc: "RVC v2" };
+      const names = { chatterbox: "Chatterbox", voxcpm: "VoxCPM 2", rvc: "RVC v2" };
 
       // 1. Show Pre-Switch Notice
       switchNotice.style.display = "flex";
@@ -1499,17 +1476,15 @@
       } else {
         ttsContainer.style.display = "block";
         rvcContainer.style.display = "none";
-        const icons = { chatterbox: "🎙️", cosyvoice: "🎭", f5tts: "⚡" };
+        const icons = { chatterbox: "🎙️", voxcpm: "✨" };
         genBtnIcon.textContent = icons[target];
         genBtnText.textContent = `${names[target]}로 네이티브 생성 (TTS)`;
 
         // Update Guide Box text dynamically per TTS engine
         if (target === "chatterbox") {
           guideTipText.innerHTML = "💡 <strong>작성 팁:</strong> 쉼표(,)를 적극적으로 사용하면 0.2~0.3초의 자연스러운 숨고르기 호흡이 적용됩니다. (권장: 60~100자)";
-        } else if (target === "cosyvoice") {
-          guideTipText.innerHTML = "💡 <strong>작성 팁:</strong> [대괄호 안 감정/상황 지시문]과 구어체/감탄사(아,, 정말요?), 말줄임표(...)를 조합하면 생생한 연기 톤이 완성됩니다.";
-        } else if (target === "f5tts") {
-          guideTipText.innerHTML = "💡 <strong>작성 팁:</strong> 띄어쓰기와 구두점(., ?)이 정돈된 2~3줄 단위 내레이션에 최적화되어 있습니다. 다국어 및 한글/영단어 혼용 텍스트도 매끄럽게 처리합니다.";
+        } else if (target === "voxcpm") {
+          guideTipText.innerHTML = "💡 <strong>작성 팁:</strong> 48kHz 초고음질 한국어·다국어를 지원합니다. 좌측 <strong>합성 모드</strong>(제어형 복제 / 초정밀 복제 / 보이스 디자인)와 스타일 프롬프트로 감정·어조를 자유롭게 제어하세요.";
         }
       }
 
@@ -1537,8 +1512,8 @@
       }
     }
 
-    function setCosyPrompt(prompt, btn) {
-      document.getElementById("cosy-prompt").value = prompt;
+    function setVoxStyle(prompt, btn) {
+      document.getElementById("vox-style").value = prompt;
       document.querySelectorAll(".btn-emotion").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
     }
@@ -1573,10 +1548,9 @@
       if (ivTag) {
         if (activeEngine === "chatterbox") {
           ivTag.textContent = "Chatterbox 조건 벡터 주입됨";
-        } else if (activeEngine === "cosyvoice") {
-          ivTag.textContent = "CosyVoice 참조 음성 주입됨";
-        } else if (activeEngine === "f5tts") {
-          ivTag.textContent = "F5-TTS 참조 음성 주입됨";
+        } else if (activeEngine === "voxcpm") {
+          const voxMode = document.getElementById("vox-mode")?.value || "controllable";
+          ivTag.textContent = voxMode === "design" ? "보이스 디자인 모드 (샘플 미사용)" : "VoxCPM 2 48kHz 참조 음성 주입됨";
         } else {
           ivTag.textContent = "RVC 변환 대기";
         }
@@ -1879,15 +1853,12 @@
         fd.append("lang", document.getElementById("cb-lang").value);
         fd.append("exaggeration", document.getElementById("cb-exagg").value);
         fd.append("temperature", document.getElementById("cb-temp").value);
-      } else if (activeEngine === "cosyvoice") {
-        endpoint = `${API_BASE}/api/generate/cosyvoice`;
-        fd.append("instruction", document.getElementById("cosy-prompt").value);
-        fd.append("speed", document.getElementById("cosy-speed").value);
-      } else if (activeEngine === "f5tts") {
-        endpoint = `${API_BASE}/api/generate/f5tts`;
-        fd.append("nfe_step", document.getElementById("f5-nfe").value);
-        fd.append("cfg_strength", document.getElementById("f5-cfg").value);
-        fd.append("speed", document.getElementById("f5-speed").value);
+      } else if (activeEngine === "voxcpm") {
+        endpoint = `${API_BASE}/api/generate/voxcpm`;
+        fd.append("mode", document.getElementById("vox-mode").value);
+        fd.append("style_prompt", document.getElementById("vox-style").value);
+        fd.append("cfg_value", document.getElementById("vox-cfg").value);
+        fd.append("timesteps", document.getElementById("vox-steps").value);
       }
 
       try {
@@ -1970,15 +1941,12 @@
           fd.append("lang", document.getElementById("cb-lang").value);
           fd.append("exaggeration", document.getElementById("cb-exagg").value);
           fd.append("temperature", document.getElementById("cb-temp").value);
-        } else if (activeEngine === "cosyvoice") {
-          endpoint = `${API_BASE}/api/generate/cosyvoice`;
-          fd.append("instruction", document.getElementById("cosy-prompt").value);
-          fd.append("speed", document.getElementById("cosy-speed").value);
-        } else if (activeEngine === "f5tts") {
-          endpoint = `${API_BASE}/api/generate/f5tts`;
-          fd.append("nfe_step", document.getElementById("f5-nfe").value);
-          fd.append("cfg_strength", document.getElementById("f5-cfg").value);
-          fd.append("speed", document.getElementById("f5-speed").value);
+        } else if (activeEngine === "voxcpm") {
+          endpoint = `${API_BASE}/api/generate/voxcpm`;
+          fd.append("mode", document.getElementById("vox-mode").value);
+          fd.append("style_prompt", document.getElementById("vox-style").value);
+          fd.append("cfg_value", document.getElementById("vox-cfg").value);
+          fd.append("timesteps", document.getElementById("vox-steps").value);
         }
 
         try {
