@@ -752,13 +752,99 @@
       accent-color: var(--accent);
     }
 
+    /* Voice Design Studio */
+    .vd-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .btn-chip {
+      background: var(--card-bg);
+      border: 1px solid var(--border-lit);
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .btn-chip:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .btn-chip.active {
+      background: rgba(184, 255, 92, 0.15);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .vd-en-preview {
+      margin-top: 8px;
+      background: #0a0e14;
+      border: 1px solid var(--border-lit);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .vd-en-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--sky);
+      margin-bottom: 5px;
+    }
+    .vd-audition-btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      background: rgba(183, 157, 255, 0.14);
+      border: 1px solid rgba(183, 157, 255, 0.45);
+      border-radius: 10px;
+      color: var(--vio);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .vd-audition-btn:hover:not(:disabled) {
+      background: rgba(183, 157, 255, 0.24);
+      color: #fff;
+    }
+    .vd-audition-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .vd-candidate-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-lit);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .vd-register-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    .vd-register-row input[type="text"] {
+      flex: 1;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+    }
+
     /* Engine Switcher Tabs (Right Middle) */
     .engine-tabs-wrap {
       margin-bottom: 16px;
     }
     .engine-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
       background: #0a0e14;
       padding: 6px;
@@ -1224,24 +1310,22 @@
             <select id="vox-mode" onchange="updateActiveVoiceDisplays()">
               <option value="controllable" selected>🎯 제어형 복제 (샘플 목소리 + 감정/스타일 제어 - 권장)</option>
               <option value="ultimate">💎 초정밀 복제 (샘플 + Whisper 자동 대본 이어쓰기)</option>
-              <option value="design">✨ 보이스 디자인 (샘플 없이 텍스트 설명으로 새 목소리 창조)</option>
             </select>
-            <div class="param-help"><strong>제어형</strong>은 톤 조절이 자유롭고, <strong>초정밀</strong>은 샘플 호흡까지 그대로 이어받습니다. <strong>디자인</strong>은 텍스트로 새 목소리를 만듭니다.</div>
+            <div class="param-help"><strong>제어형</strong>은 톤 조절이 자유롭고, <strong>초정밀</strong>은 샘플 호흡까지 그대로 이어받습니다. (새 목소리 창조는 <strong>🎨 보이스 디자인</strong> 탭을 이용하세요)</div>
           </div>
 
           <div class="param-group">
             <div class="param-label">
-              <span>감정 / 스타일 또는 보이스 디자인 설명 (Prompt)</span>
+              <span>감정 / 스타일 설명 (한글 입력 시 자동 번역)</span>
             </div>
-            <input type="text" id="vox-style" value="차분하고 또렷한 아나운서 톤" placeholder="원하는 어조, 속도, 또는 새 목소리 특징을 설명하세요">
+            <input type="text" id="vox-style" value="차분하고 또렷한 아나운서 톤" placeholder="원하는 어조, 속도, 감정을 입력하세요">
             <div class="emotion-grid">
               <button class="btn-emotion active" onclick="setVoxStyle('차분하고 또렷한 아나운서 톤, 자연스러운 호흡', this)">🧘 차분/내레이션</button>
               <button class="btn-emotion" onclick="setVoxStyle('밝고 명랑하며 활기찬 목소리, 약간 빠르게', this)">📢 밝고 활기찬</button>
               <button class="btn-emotion" onclick="setVoxStyle('진지하고 무게감 있는 어조, 힘 있는 발음', this)">🔥 진지/강조</button>
               <button class="btn-emotion" onclick="setVoxStyle('따뜻하고 부드러운 어조, 감성적이고 천천히', this)">💧 따뜻/감성</button>
-              <button class="btn-emotion" onclick="setVoxStyle('중후하고 신뢰감 있는 40대 한국인 남성 다큐멘터리 내레이터', this)" style="grid-column: span 2;">✨ 보이스 디자인 예시 (새 목소리 창조)</button>
             </div>
-            <div class="param-help">제어형 복제나 보이스 디자인 시, AI가 이 설명을 읽어 말투·속도·감정을 반영합니다. (초정밀 모드에서는 미적용)</div>
+            <div class="param-help">제어형 복제 시 AI가 이 설명을 읽어 말투·속도·감정을 반영합니다. 한글로 쓰셔도 자동으로 영문 최적화 번역됩니다.</div>
           </div>
 
           <div class="param-group">
@@ -1300,6 +1384,70 @@
                 <span><strong>VoxCPM 내장 텍스트 정규화 (WeText Normalize)</strong></span>
               </label>
               <div class="param-help">기본 <strong>OFF</strong>. 상단 '숫자/단위 한글 자동 변환'이 이미 처리하므로, 특수 영문·기호 처리가 필요할 때만 켜세요.</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Engine 3: Voice Design Parameters (VoxCPM 2 Powered) -->
+        <div id="params-voxdesign" class="engine-params" style="display: none;">
+          <div class="model-spec-badge">
+            <span>🤖 엔진 모델:</span> <strong>OpenBMB VoxCPM 2 · Voice Design Studio (48kHz)</strong>
+          </div>
+
+          <div class="preset-section">
+            <div class="preset-header">
+              <span>🎯 보이스 디자인 권장 프리셋</span>
+              <span style="color: var(--muted); font-weight: 500;">클릭 시 즉시 적용</span>
+            </div>
+            <div class="preset-bar" id="vd-preset-bar">
+              <button class="btn-preset active" onclick="applyVdPreset('official', this)">⭐ 공식 권장 (표준 균형)</button>
+              <button class="btn-preset" onclick="applyVdPreset('master', this)">💎 스튜디오 마스터</button>
+              <button class="btn-preset" onclick="applyVdPreset('fast', this)" style="grid-column: span 2;">⚡ 초고속 오디션 (3명 비교용)</button>
+            </div>
+            <div class="preset-desc" id="vd-preset-desc">
+              OpenBMB 공식 기본값 (CFG 2.00 · Steps 10) — 원하는 목소리 특성이 가장 안정적으로 창조됩니다.
+            </div>
+          </div>
+
+          <div class="param-group">
+            <div class="param-label">
+              <span>설명 반영 강도 (CFG Value)</span>
+              <span class="param-val" id="vd-cfg-val">2.00</span>
+            </div>
+            <input type="range" id="vd-cfg" min="1.00" max="3.00" step="0.05" value="2.00">
+            <div class="param-help">권장 <strong>2.00</strong>. 높이면 입력한 목소리 묘사를 더 강하게 따르지만 너무 높으면 소리가 딱딱해질 수 있습니다.</div>
+          </div>
+
+          <div class="param-group">
+            <div class="param-label">
+              <span>디퓨전 추론 스텝 (Inference Timesteps)</span>
+              <span class="param-val" id="vd-steps-val">10</span>
+            </div>
+            <input type="range" id="vd-steps" min="4" max="30" step="1" value="10">
+            <div class="param-help">권장 <strong>10</strong>. 후보를 빠르게 들어볼 땐 6~8, 최종 라이브러리 등록용 고음질은 15~20을 권장합니다.</div>
+          </div>
+
+          <details class="advanced-details">
+            <summary>🔬 고급 품질 보호 옵션</summary>
+            <div class="param-group">
+              <label class="param-toggle-row">
+                <input type="checkbox" id="vd-retry-badcase" checked>
+                <span><strong>이상 발화 자동 재시도 (Retry Badcase · 권장 ON)</strong></span>
+              </label>
+            </div>
+            <div class="param-group">
+              <div class="param-label">
+                <span>최대 재시도 횟수</span>
+                <span class="param-val" id="vd-retry-max-val">3</span>
+              </div>
+              <input type="range" id="vd-retry-max" min="1" max="5" step="1" value="3">
+            </div>
+            <div class="param-group" style="margin-bottom: 0;">
+              <div class="param-label">
+                <span>비정상 길이 감지 배수</span>
+                <span class="param-val" id="vd-retry-ratio-val">6.0</span>
+              </div>
+              <input type="range" id="vd-retry-ratio" min="3.0" max="10.0" step="0.5" value="6.0">
             </div>
           </details>
         </div>
@@ -1386,7 +1534,61 @@
           </div>
         </div>
 
-        <!-- B. RVC Audio Input Container (RVC v2 STS) -->
+        <!-- B. Voice Design Studio Input Container -->
+        <div id="container-voxdesign-input" style="display: none;">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">🎨 보이스 디자인 스튜디오 <span class="badge-ver">창조 · Vox2</span></h2>
+              <div class="panel-sub">샘플 없이 원하는 목소리를 한글로 묘사해 창조하고, 마음에 들면 내 라이브러리에 바로 등록합니다</div>
+            </div>
+          </div>
+
+          <div class="param-group">
+            <div class="param-label">
+              <span>🏷️ 빠른 목소리 조립 칩 (클릭하여 추가/제거)</span>
+            </div>
+            <div class="vd-chips" id="vd-chips">
+              <button class="btn-chip active" onclick="toggleVdChip('20대 초반 여성', this)">20대 초반 여성</button>
+              <button class="btn-chip" onclick="toggleVdChip('30대 여성', this)">30대 여성</button>
+              <button class="btn-chip" onclick="toggleVdChip('20대 남성', this)">20대 남성</button>
+              <button class="btn-chip" onclick="toggleVdChip('40대 중후한 남성', this)">40대 중후한 남성</button>
+              <button class="btn-chip active" onclick="toggleVdChip('매우 발랄하고 톡톡 튀는 하이톤', this)">하이톤·발랄</button>
+              <button class="btn-chip" onclick="toggleVdChip('차분하고 또렷한 아나운서 톤', this)">차분·아나운서</button>
+              <button class="btn-chip" onclick="toggleVdChip('따뜻하고 감성적인 목소리', this)">따뜻·감성</button>
+              <button class="btn-chip active" onclick="toggleVdChip('게임 광고 성우', this)">게임 광고 성우</button>
+              <button class="btn-chip active" onclick="toggleVdChip('신나고 빠르게', this)">신나고 빠르게</button>
+              <button class="btn-chip" onclick="toggleVdChip('속삭이듯 천천히', this)">천천히·속삭임</button>
+            </div>
+          </div>
+
+          <div class="param-group">
+            <div class="param-label">
+              <span>① 원하는 목소리 형태 (한글 입력 ➔ 영문 자동 변환)</span>
+            </div>
+            <input type="text" id="vd-prompt-ko" value="매우 발랄하고 톡톡 튀는 하이톤의 20대 초반 한국 여성 게임 광고 성우, 신나고 빠르게" oninput="scheduleVdTranslate()" placeholder="예: 20대 초반 발랄한 여성, 신나고 또렷한 게임 광고 성우">
+            <div class="vd-en-preview">
+              <div class="vd-en-head">
+                <span>🔄 영문 자동 번역 미리보기 (VoxCPM 2 엔진 주입값 · 직접 수정 가능)</span>
+                <button class="btn-sys" onclick="translateVdPrompt()" style="padding: 2px 8px; font-size: 0.72rem;">🔄 지금 번역</button>
+              </div>
+              <input type="text" id="vd-prompt-en" value="" placeholder="한글을 입력하면 자동으로 영문으로 번역됩니다..." style="font-size: 0.8rem; color: var(--sky);">
+            </div>
+          </div>
+
+          <div class="param-group" style="margin-bottom: 0;">
+            <div class="param-label" style="flex-wrap: wrap; gap: 6px;">
+              <span>② 오디션 테스트 대본 (기본 대본 제공 · 자유 수정 가능)</span>
+              <div style="display: flex; gap: 4px;">
+                <button class="btn-sys" onclick="setVdSampleScript('ad')" style="padding: 2px 8px; font-size: 0.72rem;">🎮 게임광고</button>
+                <button class="btn-sys" onclick="setVdSampleScript('docu')" style="padding: 2px 8px; font-size: 0.72rem;">🎙️ 다큐</button>
+                <button class="btn-sys" onclick="setVdSampleScript('drama')" style="padding: 2px 8px; font-size: 0.72rem;">🎭 대화연기</button>
+              </div>
+            </div>
+            <textarea id="vd-script-input" class="script-box" style="min-height: 92px;">좀비가 나타났다! 어떡하지? 총? 칼? 활? 좀비엔 해머지! 지금 바로 한 방에 날려버리자!</textarea>
+          </div>
+        </div>
+
+        <!-- C. RVC Audio Input Container (RVC v2 STS) -->
         <div id="container-rvc-input" style="display: none;">
           <div class="panel-header">
             <div>
@@ -1440,7 +1642,13 @@
           <button class="tab-btn" id="tab-voxcpm" onclick="selectEngine('voxcpm')">
             <span style="font-size: 1.25rem;">✨</span>
             <span>VoxCPM 2</span>
-            <span class="tab-badge">TTS · 48kHz</span>
+            <span class="tab-badge">TTS · 복제</span>
+          </button>
+
+          <button class="tab-btn" id="tab-voxdesign" onclick="selectEngine('voxdesign')">
+            <span style="font-size: 1.25rem;">🎨</span>
+            <span>보이스 디자인</span>
+            <span class="tab-badge">창조 · Vox2</span>
           </button>
 
           <button class="tab-btn" id="tab-rvc" onclick="selectEngine('rvc')">
@@ -1474,6 +1682,11 @@
         <button class="btn-generate" id="btn-generate-main" onclick="triggerNativeGenerate()">
           <span style="font-size: 1.2rem;" id="gen-btn-icon">🎙️</span>
           <span id="gen-btn-text">Chatterbox로 네이티브 생성</span>
+        </button>
+
+        <!-- Voice Design 3-Candidate Audition Button -->
+        <button class="vd-audition-btn" id="btn-vd-audition" onclick="triggerVoiceDesign(3)">
+          <span>🎲 3명 동시 오디션 생성 (비교 청취 후 마음에 드는 목소리 선택)</span>
         </button>
 
         <!-- Generation Progress Bar -->
@@ -1529,6 +1742,18 @@
             <div id="multi-parts-list" style="display: flex; flex-direction: column; gap: 8px;">
               <!-- Dynamic Part Cards Rendered Here -->
             </div>
+          </div>
+
+          <!-- Case C: Voice Design Candidates & One-Click Library Registration -->
+          <div id="output-voxdesign-container" style="display: none;">
+            <div class="output-meta">
+              <div>
+                <strong style="color: var(--accent);">🎨 보이스 디자인 오디션 결과</strong>
+                <span id="vd-out-count" style="margin-left: 8px; color: var(--gold); font-weight: 700;">후보 0명 생성</span>
+              </div>
+              <span style="font-size: 0.76rem; color: var(--muted);">마음에 드는 후보를 이름 붙여 라이브러리에 저장하세요</span>
+            </div>
+            <div id="vd-candidates-list"></div>
           </div>
 
         </div>
@@ -1610,6 +1835,10 @@
     bindSlider("vox-steps", "vox-steps-val");
     bindSlider("vox-retry-max", "vox-retry-max-val");
     bindSlider("vox-retry-ratio", "vox-retry-ratio-val");
+    bindSlider("vd-cfg", "vd-cfg-val");
+    bindSlider("vd-steps", "vd-steps-val");
+    bindSlider("vd-retry-max", "vd-retry-max-val");
+    bindSlider("vd-retry-ratio", "vd-retry-ratio-val");
     bindSlider("rvc-pitch", "rvc-pitch-val", " 반음");
     bindSlider("rvc-index", "rvc-index-val");
 
@@ -1692,6 +1921,91 @@
       if (btn) btn.classList.add("active");
     }
 
+    const VD_PRESETS = {
+      official: {
+        cfg: "2.00", steps: "10", retry: true, max: "3", ratio: "6.0",
+        desc: "OpenBMB 공식 기본값 (CFG 2.00 · Steps 10) — 원하는 목소리 특성이 가장 안정적으로 창조됩니다."
+      },
+      master: {
+        cfg: "2.00", steps: "20", retry: true, max: "3", ratio: "6.0",
+        desc: "스튜디오 마스터링 (Steps 20) — 라이브러리 영구 등록용 고밀도 48kHz 샘플을 만들 때 추천합니다."
+      },
+      fast: {
+        cfg: "1.80", steps: "6", retry: true, max: "2", ratio: "6.0",
+        desc: "초고속 오디션 (Steps 6) — 여러 성우 후보를 빠르게 뽑아 톤만 비교할 때 유리합니다."
+      }
+    };
+
+    function applyVdPreset(key, btn) {
+      const p = VD_PRESETS[key];
+      if (!p) return;
+      setSliderVal("vd-cfg", "vd-cfg-val", p.cfg);
+      setSliderVal("vd-steps", "vd-steps-val", p.steps);
+      setSliderVal("vd-retry-max", "vd-retry-max-val", p.max);
+      setSliderVal("vd-retry-ratio", "vd-retry-ratio-val", p.ratio);
+      const retryEl = document.getElementById("vd-retry-badcase");
+      if (retryEl) retryEl.checked = p.retry;
+      const descEl = document.getElementById("vd-preset-desc");
+      if (descEl) descEl.textContent = p.desc;
+      document.querySelectorAll("#vd-preset-bar .btn-preset").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    const VD_SAMPLE_SCRIPTS = {
+      ad: "좀비가 나타났다! 어떡하지? 총? 칼? 활? 좀비엔 해머지! 지금 바로 한 방에 날려버리자!",
+      docu: "고요한 새벽, 도시가 아직 잠든 시간에 가장 먼저 불을 켜는 사람들이 있습니다.",
+      drama: "잠깐만요! 진짜 그걸 혼자 다 하신 거예요? 와... 정말 대단하시네요!"
+    };
+
+    function setVdSampleScript(key) {
+      const el = document.getElementById("vd-script-input");
+      if (el && VD_SAMPLE_SCRIPTS[key]) el.value = VD_SAMPLE_SCRIPTS[key];
+    }
+
+    let vdTranslateTimer = null;
+    function scheduleVdTranslate() {
+      clearTimeout(vdTranslateTimer);
+      vdTranslateTimer = setTimeout(() => { translateVdPrompt(); }, 450);
+    }
+
+    async function translateVdPrompt() {
+      const koInput = document.getElementById("vd-prompt-ko");
+      const enInput = document.getElementById("vd-prompt-en");
+      if (!koInput || !enInput) return "";
+      const ko = koInput.value.trim();
+      if (!ko) {
+        enInput.value = "";
+        return "";
+      }
+      try {
+        const fd = new FormData();
+        fd.append("text", ko);
+        const res = await fetch(`${API_BASE}/api/translate/voice_prompt`, { method: "POST", body: fd });
+        if (res.ok) {
+          const data = await res.json();
+          enInput.value = data.en || ko;
+          return enInput.value;
+        }
+      } catch (e) {
+        console.error("Translate error:", e);
+      }
+      return enInput.value || ko;
+    }
+
+    function toggleVdChip(phrase, btn) {
+      if (btn) btn.classList.toggle("active");
+      const activeChips = Array.from(document.querySelectorAll("#vd-chips .btn-chip.active"))
+        .map(b => {
+          const m = (b.getAttribute("onclick") || "").match(/toggleVdChip\('([^']+)'/);
+          return m ? m[1] : b.textContent.trim();
+        });
+      const koInput = document.getElementById("vd-prompt-ko");
+      if (koInput && activeChips.length > 0) {
+        koInput.value = activeChips.join(", ");
+        translateVdPrompt();
+      }
+    }
+
     // Script Counter
     scriptInput.addEventListener("input", () => {
       const len = scriptInput.value.length;
@@ -1750,7 +2064,7 @@
       }
 
       const prev = activeEngine;
-      const names = { chatterbox: "Chatterbox", voxcpm: "VoxCPM 2", rvc: "RVC v2" };
+      const names = { chatterbox: "Chatterbox", voxcpm: "VoxCPM 2", voxdesign: "보이스 디자인 (VoxCPM 2)", rvc: "RVC v2" };
 
       // 1. Show Pre-Switch Notice
       switchNotice.style.display = "flex";
@@ -1767,19 +2081,34 @@
       document.getElementById(`params-${target}`).style.display = "block";
       document.getElementById("param-panel-title").textContent = names[target];
 
-      // 4. Switch Right Top Studio: TTS Script Studio vs RVC Audio Studio
+      // 4. Switch Right Top Studio: TTS Script vs Voice Design vs RVC Audio
       const ttsContainer = document.getElementById("container-tts-input");
+      const vdContainer = document.getElementById("container-voxdesign-input");
       const rvcContainer = document.getElementById("container-rvc-input");
+      const vdAuditionBtn = document.getElementById("btn-vd-audition");
       const guideTipText = document.getElementById("guide-tip-text");
 
       if (target === "rvc") {
         ttsContainer.style.display = "none";
+        if (vdContainer) vdContainer.style.display = "none";
         rvcContainer.style.display = "block";
+        if (vdAuditionBtn) vdAuditionBtn.style.display = "none";
         genBtnIcon.textContent = "🔄";
         genBtnText.textContent = "RVC v2로 음색 변환 시작 (STS)";
+      } else if (target === "voxdesign") {
+        ttsContainer.style.display = "none";
+        if (vdContainer) vdContainer.style.display = "block";
+        rvcContainer.style.display = "none";
+        if (vdAuditionBtn) vdAuditionBtn.style.display = "flex";
+        genBtnIcon.textContent = "🎨";
+        genBtnText.textContent = "새 목소리 1명 디자인 생성 (48kHz)";
+        const enInput = document.getElementById("vd-prompt-en");
+        if (enInput && !enInput.value.trim()) translateVdPrompt();
       } else {
         ttsContainer.style.display = "block";
+        if (vdContainer) vdContainer.style.display = "none";
         rvcContainer.style.display = "none";
+        if (vdAuditionBtn) vdAuditionBtn.style.display = "none";
         const icons = { chatterbox: "🎙️", voxcpm: "✨" };
         genBtnIcon.textContent = icons[target];
         genBtnText.textContent = `${names[target]}로 네이티브 생성 (TTS)`;
@@ -1788,14 +2117,15 @@
         if (target === "chatterbox") {
           guideTipText.innerHTML = "💡 <strong>작성 팁:</strong> 쉼표(,)를 적극적으로 사용하면 0.2~0.3초의 자연스러운 숨고르기 호흡이 적용됩니다. (권장: 60~100자)";
         } else if (target === "voxcpm") {
-          guideTipText.innerHTML = "💡 <strong>작성 팁:</strong> 48kHz 초고음질 한국어·다국어를 지원합니다. 좌측 <strong>합성 모드</strong>(제어형 복제 / 초정밀 복제 / 보이스 디자인)와 스타일 프롬프트로 감정·어조를 자유롭게 제어하세요.";
+          guideTipText.innerHTML = "💡 <strong>작성 팁:</strong> 48kHz 초고음질 한국어·다국어 복제를 지원합니다. 좌측 <strong>합성 모드</strong>(제어형 복제 / 초정밀 복제)와 스타일 프롬프트로 감정·어조를 제어하세요.";
         }
       }
 
-      // 5. Call Backend to Switch Engine (Purging Previous Model)
+      // 5. Call Backend to Switch Engine (voxdesign shares voxcpm backend engine)
       try {
+        const backendTarget = target === "voxdesign" ? "voxcpm" : target;
         const fd = new FormData();
-        fd.append("target_engine", target);
+        fd.append("target_engine", backendTarget);
         const res = await fetch(`${API_BASE}/api/engine/switch`, { method: "POST", body: fd });
         if (res.ok) {
           const data = await res.json();
@@ -1853,8 +2183,9 @@
         if (activeEngine === "chatterbox") {
           ivTag.textContent = "Chatterbox 조건 벡터 주입됨";
         } else if (activeEngine === "voxcpm") {
-          const voxMode = document.getElementById("vox-mode")?.value || "controllable";
-          ivTag.textContent = voxMode === "design" ? "보이스 디자인 모드 (샘플 미사용)" : "VoxCPM 2 48kHz 참조 음성 주입됨";
+          ivTag.textContent = "VoxCPM 2 48kHz 참조 음성 주입됨";
+        } else if (activeEngine === "voxdesign") {
+          ivTag.textContent = "🎨 보이스 디자인 (샘플 미사용 · 새 창조)";
         } else {
           ivTag.textContent = "RVC 변환 대기";
         }
@@ -2098,7 +2429,9 @@
     // Multi-Part Generation State Storage
     let generatedParts = []; // [{ partIndex, text, blob, url, filename }]
 
-    // Native Generation Trigger (Supports both TTS Single/Multi & RVC STS Audio)
+    let vdCandidates = []; // [{ index, blob, url, text, koPrompt, enPrompt }]
+
+    // Native Generation Trigger (Supports TTS Single/Multi, Voice Design & RVC STS Audio)
     async function triggerNativeGenerate() {
       if (activeEngine === "rvc") {
         stopSample();
@@ -2108,6 +2441,8 @@
           return;
         }
         await executeRvcConversion();
+      } else if (activeEngine === "voxdesign") {
+        await triggerVoiceDesign(1);
       } else {
         // TTS: Check whether user input contains ___ for multi-part independent generation
         const rawText = scriptInput.value.trim();
@@ -2127,6 +2462,164 @@
           // Case 2: Single file generation
           await executeSingleTts(rawText);
         }
+      }
+    }
+
+    async function triggerVoiceDesign(count = 1) {
+      const scriptEl = document.getElementById("vd-script-input");
+      const koEl = document.getElementById("vd-prompt-ko");
+      const enEl = document.getElementById("vd-prompt-en");
+      const scriptText = (scriptEl?.value || "").trim();
+      const koPrompt = (koEl?.value || "").trim();
+
+      if (!scriptText) {
+        alert("테스트 대본을 입력해 주세요.");
+        return;
+      }
+      if (!koPrompt && !(enEl?.value || "").trim()) {
+        alert("원하는 목소리 형태 설명을 입력해 주세요.");
+        return;
+      }
+
+      stopSample();
+      let enPrompt = (enEl?.value || "").trim();
+      if (!enPrompt) {
+        enPrompt = await translateVdPrompt();
+      }
+
+      isGenerating = true;
+      genBtn.disabled = true;
+      const auditionBtn = document.getElementById("btn-vd-audition");
+      if (auditionBtn) auditionBtn.disabled = true;
+
+      const progressWrap = document.getElementById("gen-progress-wrap");
+      const statusText = document.getElementById("gen-status-text");
+      const progressFill = document.getElementById("gen-progress-fill");
+      progressWrap.style.display = "block";
+
+      vdCandidates.forEach(c => { if (c.url) URL.revokeObjectURL(c.url); });
+      vdCandidates = [];
+
+      let sec = 0;
+      const timerInterval = setInterval(() => {
+        sec += 0.1;
+        document.getElementById("gen-timer").textContent = `${sec.toFixed(1)}s`;
+      }, 100);
+
+      for (let i = 0; i < count; i++) {
+        statusText.firstElementChild.textContent = count > 1
+          ? `🎨 [${i + 1}/${count}] 보이스 디자인 후보 생성 중...`
+          : `🎨 VoxCPM 2 새 목소리 디자인 생성 중...`;
+        progressFill.style.width = `${Math.round(((i + 0.5) / count) * 90)}%`;
+
+        const fd = new FormData();
+        fd.append("text", scriptText);
+        fd.append("mode", "design");
+        fd.append("style_prompt", enPrompt || koPrompt);
+        fd.append("cfg_value", document.getElementById("vd-cfg").value);
+        fd.append("timesteps", document.getElementById("vd-steps").value);
+        fd.append("retry_badcase", document.getElementById("vd-retry-badcase").checked ? "true" : "false");
+        fd.append("retry_badcase_max_times", document.getElementById("vd-retry-max").value);
+        fd.append("retry_badcase_ratio_threshold", document.getElementById("vd-retry-ratio").value);
+        fd.append("denoise", "false");
+        fd.append("normalize", "false");
+
+        try {
+          const res = await fetch(`${API_BASE}/api/generate/voxcpm`, { method: "POST", body: fd });
+          if (res.ok) {
+            const blob = await res.blob();
+            const url = URL.createObjectURL(blob);
+            vdCandidates.push({ index: i + 1, blob, url, text: scriptText, koPrompt, enPrompt });
+          } else {
+            const err = await res.text();
+            alert(`보이스 디자인 후보 ${i + 1} 생성 실패: ${err}`);
+          }
+        } catch (e) {
+          alert(`네트워크 오류: ${e.message}`);
+        }
+      }
+
+      clearInterval(timerInterval);
+      progressFill.style.width = "100%";
+      statusText.firstElementChild.textContent = `✅ 보이스 디자인 후보 ${vdCandidates.length}명 생성 완료!`;
+      setTimeout(() => { progressWrap.style.display = "none"; }, 2000);
+
+      renderVoiceDesignResults();
+      isGenerating = false;
+      genBtn.disabled = false;
+      if (auditionBtn) auditionBtn.disabled = false;
+      fetchSystemStatus();
+    }
+
+    function renderVoiceDesignResults() {
+      if (vdCandidates.length === 0) return;
+      document.getElementById("output-single-container").style.display = "none";
+      document.getElementById("output-multi-container").style.display = "none";
+      const vdOut = document.getElementById("output-voxdesign-container");
+      if (vdOut) vdOut.style.display = "block";
+      document.getElementById("output-player-card").style.display = "block";
+      document.getElementById("vd-out-count").textContent = `후보 ${vdCandidates.length}명 생성 (48kHz WAV)`;
+
+      currentAudioBlob = vdCandidates[0].blob;
+      currentAudioUrl = vdCandidates[0].url;
+
+      const listEl = document.getElementById("vd-candidates-list");
+      listEl.innerHTML = "";
+
+      vdCandidates.forEach((c, idx) => {
+        const card = document.createElement("div");
+        card.className = "vd-candidate-card";
+        card.innerHTML = `
+          <div class="multi-part-header">
+            <strong style="color: var(--accent);">🎤 후보 #${c.index}</strong>
+            <span style="font-family: var(--mono); font-size: 0.75rem; color: var(--muted);">${(c.blob.size / 1024 / 1024).toFixed(2)} MB · 48kHz</span>
+          </div>
+          <audio controls src="${c.url}" style="width: 100%; height: 34px; margin-bottom: 6px;"></audio>
+          <div class="vd-register-row">
+            <input type="text" id="vd-reg-name-${idx}" value="디자인_보이스_${c.index}" placeholder="새 목소리 이름 입력">
+            <button class="btn-sys" id="vd-reg-btn-${idx}" onclick="registerDesignedVoice(${idx})" style="background: rgba(184, 255, 92, 0.15); border-color: var(--accent); color: var(--accent); font-weight: 700; white-space: nowrap;">
+              💾 라이브러리에 바로 등록
+            </button>
+            <a class="btn-sys" href="${c.url}" download="voice_design_${c.index}.wav" style="text-decoration: none; white-space: nowrap;">💾 WAV</a>
+          </div>
+          <div id="vd-reg-done-${idx}" style="display: none; margin-top: 8px; font-size: 0.78rem; color: var(--accent); justify-content: space-between; align-items: center;">
+            <span>✅ 라이브러리에 등록 및 활성 목소리 주입 완료! (대본 자동 저장됨)</span>
+            <button class="btn-sys" onclick="selectEngine('voxcpm')" style="border-color: var(--accent); color: var(--accent); font-size: 0.75rem;">🎙️ 이 목소리로 TTS 쓰러 가기 ➔</button>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    async function registerDesignedVoice(idx) {
+      const cand = vdCandidates[idx];
+      if (!cand) return;
+      const nameInput = document.getElementById(`vd-reg-name-${idx}`);
+      const regBtn = document.getElementById(`vd-reg-btn-${idx}`);
+      const doneBox = document.getElementById(`vd-reg-done-${idx}`);
+      const voiceName = (nameInput?.value || "").trim() || `디자인_보이스_${cand.index}`;
+
+      if (regBtn) { regBtn.disabled = true; regBtn.textContent = "등록 중..."; }
+      try {
+        const fd = new FormData();
+        fd.append("name", voiceName);
+        fd.append("voice_file", cand.blob, `${voiceName}.wav`);
+        fd.append("transcript", cand.text);
+        fd.append("design_prompt", `${cand.koPrompt} (${cand.enPrompt})`);
+        const res = await fetch(`${API_BASE}/api/voices/upload`, { method: "POST", body: fd });
+        if (res.ok) {
+          showToast(`💾 새 목소리 [${voiceName}] 라이브러리에 등록 완료!`);
+          await loadVoices();
+          if (regBtn) regBtn.textContent = "✅ 등록됨";
+          if (doneBox) doneBox.style.display = "flex";
+        } else {
+          const err = await res.text();
+          alert(`등록 실패: ${err}`);
+          if (regBtn) { regBtn.disabled = false; regBtn.textContent = "💾 라이브러리에 바로 등록"; }
+        }
+      } catch (e) {
+        alert(`등록 오류: ${e.message}`);
+        if (regBtn) { regBtn.disabled = false; regBtn.textContent = "💾 라이브러리에 바로 등록"; }
       }
     }
 
@@ -2188,6 +2681,8 @@
 
           document.getElementById("output-single-container").style.display = "block";
           document.getElementById("output-multi-container").style.display = "none";
+          const vdOutHide1 = document.getElementById("output-voxdesign-container");
+          if (vdOutHide1) vdOutHide1.style.display = "none";
           document.getElementById("output-player-card").style.display = "block";
 
           const player = document.getElementById("main-audio-player");
@@ -2307,6 +2802,8 @@
     function renderMultiPartsUI() {
       document.getElementById("output-single-container").style.display = "none";
       document.getElementById("output-multi-container").style.display = "block";
+      const vdOutHide2 = document.getElementById("output-voxdesign-container");
+      if (vdOutHide2) vdOutHide2.style.display = "none";
       document.getElementById("output-player-card").style.display = "block";
 
       document.getElementById("out-multi-engine-tag").textContent = `${activeEngine.toUpperCase()} 다중 독립 파일`;
@@ -2416,6 +2913,8 @@
 
           document.getElementById("output-single-container").style.display = "block";
           document.getElementById("output-multi-container").style.display = "none";
+          const vdOutHide1 = document.getElementById("output-voxdesign-container");
+          if (vdOutHide1) vdOutHide1.style.display = "none";
           document.getElementById("output-player-card").style.display = "block";
 
           const player = document.getElementById("main-audio-player");
