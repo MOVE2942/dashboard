@@ -660,6 +660,98 @@
       color: var(--accent);
     }
 
+    /* Official Preset Bar & Parameter Descriptions */
+    .preset-section {
+      background: rgba(13, 17, 23, 0.7);
+      border: 1px solid var(--border-lit);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .preset-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .preset-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .btn-preset {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 7px 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+    .btn-preset:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .btn-preset.active {
+      background: rgba(184, 255, 92, 0.14);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .preset-desc {
+      margin-top: 8px;
+      font-size: 0.74rem;
+      color: var(--sky);
+      line-height: 1.45;
+      background: rgba(143, 211, 255, 0.06);
+      border-left: 2px solid var(--sky);
+      padding: 5px 8px;
+      border-radius: 4px;
+    }
+    .param-help {
+      font-size: 0.73rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-top: 4px;
+    }
+    .advanced-details {
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(13, 17, 23, 0.55);
+      padding: 8px 12px;
+    }
+    .advanced-details summary {
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--vio);
+      user-select: none;
+    }
+    .advanced-details[open] summary {
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .param-toggle-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+    .param-toggle-row input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--accent);
+    }
+
     /* Engine Switcher Tabs (Right Middle) */
     .engine-tabs-wrap {
       margin-bottom: 16px;
@@ -1013,32 +1105,93 @@
           <div class="model-spec-badge">
             <span>🤖 엔진 모델:</span> <strong>ResembleAI Chatterbox Multilingual (ko/en/ja/zh)</strong>
           </div>
+
+          <!-- Official Presets -->
+          <div class="preset-section">
+            <div class="preset-header">
+              <span>🎯 Resemble AI 공식 권장 프리셋</span>
+              <span style="color: var(--muted); font-weight: 500;">클릭 시 즉시 적용</span>
+            </div>
+            <div class="preset-bar" id="cb-preset-bar">
+              <button class="btn-preset active" onclick="applyChatterboxPreset('official', this)">⭐ 공식 권장 (표준)</button>
+              <button class="btn-preset" onclick="applyChatterboxPreset('dramatic', this)">🎭 감정 풍부 (드라마틱)</button>
+              <button class="btn-preset" onclick="applyChatterboxPreset('calm', this)">🧘 차분/안정 (빠른 화자)</button>
+              <button class="btn-preset" onclick="applyChatterboxPreset('crosslang', this)">🌐 외국어 억양 제거</button>
+            </div>
+            <div class="preset-desc" id="cb-preset-desc">
+              Resemble AI 공식 기본값 (Exaggeration 0.50 · CFG 0.50 · Temp 0.80 · Rep 1.20) — 일반 한국어 내레이션에 가장 안정적인 밸런스입니다.
+            </div>
+          </div>
+
           <div class="param-group">
             <div class="param-label">
               <span>발화 언어 (Language)</span>
-              <span class="param-val">한국어 (ko)</span>
+              <span class="param-val" id="cb-lang-val">ko</span>
             </div>
-            <select id="cb-lang">
+            <select id="cb-lang" onchange="document.getElementById('cb-lang-val').textContent=this.value">
               <option value="ko" selected>한국어 (Korean)</option>
               <option value="en">영어 (English)</option>
               <option value="ja">일본어 (Japanese)</option>
               <option value="zh">중국어 (Chinese)</option>
             </select>
+            <div class="param-help">생성할 대본의 주 언어를 지정합니다.</div>
           </div>
+
           <div class="param-group">
             <div class="param-label">
-              <span>음성 과장도 / 억양 강도 (Exaggeration)</span>
-              <span class="param-val" id="cb-exagg-val">0.80</span>
+              <span>감정 / 억양 강도 (Exaggeration)</span>
+              <span class="param-val" id="cb-exagg-val">0.50</span>
             </div>
-            <input type="range" id="cb-exagg" min="0.2" max="1.4" step="0.05" value="0.80">
+            <input type="range" id="cb-exagg" min="0.20" max="1.50" step="0.05" value="0.50">
+            <div class="param-help">권장 <strong>0.50</strong> (범위 0.25~1.5). 높일수록 감정이 극적이고 말속도가 빨라집니다. 0.7 이상 올릴 땐 아래 CFG를 0.3으로 낮추세요.</div>
           </div>
+
           <div class="param-group">
             <div class="param-label">
-              <span>표현 다양성 (Temperature)</span>
-              <span class="param-val" id="cb-temp-val">0.85</span>
+              <span>참조 말투/속도 반영률 (CFG Weight)</span>
+              <span class="param-val" id="cb-cfg-val">0.50</span>
             </div>
-            <input type="range" id="cb-temp" min="0.5" max="1.2" step="0.05" value="0.85">
+            <input type="range" id="cb-cfg" min="0.00" max="1.00" step="0.05" value="0.50">
+            <div class="param-help">권장 <strong>0.50</strong>. 참조 목소리의 말속도·억양을 얼마나 강하게 따라갈지 정합니다. 말이 너무 빠르면 0.3, 다른 언어 억양을 빼려면 0.0으로 낮추세요.</div>
           </div>
+
+          <div class="param-group">
+            <div class="param-label">
+              <span>억양 다양성 / 창의성 (Temperature)</span>
+              <span class="param-val" id="cb-temp-val">0.80</span>
+            </div>
+            <input type="range" id="cb-temp" min="0.20" max="1.50" step="0.05" value="0.80">
+            <div class="param-help">권장 <strong>0.80</strong>. 낮추면(0.5~0.65) 매번 일정하고 단단한 톤으로, 높이면(0.85+) 다채로운 톤으로 읽습니다.</div>
+          </div>
+
+          <div class="param-group">
+            <div class="param-label">
+              <span>반복·말더듬 방지 (Repetition Penalty)</span>
+              <span class="param-val" id="cb-rep-val">1.20</span>
+            </div>
+            <input type="range" id="cb-rep" min="1.00" max="2.00" step="0.05" value="1.20">
+            <div class="param-help">권장 <strong>1.20</strong>. 문장 끝에서 같은 음절이나 잡음이 반복될 때 값을 올리면(1.3~1.5) 억제됩니다.</div>
+          </div>
+
+          <details class="advanced-details">
+            <summary>🔬 고급 샘플링 미세 조정 (Min-P · Top-P)</summary>
+            <div class="param-group">
+              <div class="param-label">
+                <span>최소 확률 컷오프 (Min-P)</span>
+                <span class="param-val" id="cb-minp-val">0.05</span>
+              </div>
+              <input type="range" id="cb-minp" min="0.00" max="0.20" step="0.01" value="0.05">
+              <div class="param-help">권장 <strong>0.05</strong>. 발음 후보 중 엉뚱한 소리를 걸러내는 하한선입니다. 발음이 자주 뭉개지면 0.08~0.10으로 올리세요.</div>
+            </div>
+            <div class="param-group" style="margin-bottom: 0;">
+              <div class="param-label">
+                <span>누적 확률 샘플링 (Top-P)</span>
+                <span class="param-val" id="cb-topp-val">1.00</span>
+              </div>
+              <input type="range" id="cb-topp" min="0.50" max="1.00" step="0.05" value="1.00">
+              <div class="param-help">권장 <strong>1.00</strong>. 0.90~0.95로 낮추면 돌발 발음이 줄어들고 더 안전한 발음 위주로 선택합니다.</div>
+            </div>
+          </details>
         </div>
 
         <!-- Engine 2: VoxCPM 2 Parameters -->
@@ -1046,6 +1199,24 @@
           <div class="model-spec-badge">
             <span>🤖 엔진 모델:</span> <strong>OpenBMB VoxCPM 2 (2B Tokenizer-Free · 48kHz · 30개 언어)</strong>
           </div>
+
+          <!-- Official Presets -->
+          <div class="preset-section">
+            <div class="preset-header">
+              <span>🎯 OpenBMB 공식 권장 프리셋</span>
+              <span style="color: var(--muted); font-weight: 500;">클릭 시 즉시 적용</span>
+            </div>
+            <div class="preset-bar" id="vox-preset-bar">
+              <button class="btn-preset active" onclick="applyVoxPreset('official', this)">⭐ 공식 권장 (표준 균형)</button>
+              <button class="btn-preset" onclick="applyVoxPreset('master', this)">💎 스튜디오 마스터</button>
+              <button class="btn-preset" onclick="applyVoxPreset('fast', this)">⚡ 초고속 초안</button>
+              <button class="btn-preset" onclick="applyVoxPreset('denoise', this)">🧹 잡음 샘플 클리닝</button>
+            </div>
+            <div class="preset-desc" id="vox-preset-desc">
+              OpenBMB 공식 기본값 (CFG 2.00 · Steps 10 · 이상발화 자동재시도 ON) — 속도와 48kHz 자연스러움의 최적 균형점입니다.
+            </div>
+          </div>
+
           <div class="param-group">
             <div class="param-label">
               <span>합성 모드 (Generation Mode)</span>
@@ -1055,7 +1226,9 @@
               <option value="ultimate">💎 초정밀 복제 (샘플 + Whisper 자동 대본 이어쓰기)</option>
               <option value="design">✨ 보이스 디자인 (샘플 없이 텍스트 설명으로 새 목소리 창조)</option>
             </select>
+            <div class="param-help"><strong>제어형</strong>은 톤 조절이 자유롭고, <strong>초정밀</strong>은 샘플 호흡까지 그대로 이어받습니다. <strong>디자인</strong>은 텍스트로 새 목소리를 만듭니다.</div>
           </div>
+
           <div class="param-group">
             <div class="param-label">
               <span>감정 / 스타일 또는 보이스 디자인 설명 (Prompt)</span>
@@ -1068,21 +1241,67 @@
               <button class="btn-emotion" onclick="setVoxStyle('따뜻하고 부드러운 어조, 감성적이고 천천히', this)">💧 따뜻/감성</button>
               <button class="btn-emotion" onclick="setVoxStyle('중후하고 신뢰감 있는 40대 한국인 남성 다큐멘터리 내레이터', this)" style="grid-column: span 2;">✨ 보이스 디자인 예시 (새 목소리 창조)</button>
             </div>
+            <div class="param-help">제어형 복제나 보이스 디자인 시, AI가 이 설명을 읽어 말투·속도·감정을 반영합니다. (초정밀 모드에서는 미적용)</div>
           </div>
+
           <div class="param-group">
             <div class="param-label">
-              <span>CFG 가이던스 강도 (Classifier-Free Guidance)</span>
-              <span class="param-val" id="vox-cfg-val">2.0</span>
+              <span>CFG 가이던스 강도 (CFG Value)</span>
+              <span class="param-val" id="vox-cfg-val">2.00</span>
             </div>
-            <input type="range" id="vox-cfg" min="1.0" max="3.0" step="0.1" value="2.0">
+            <input type="range" id="vox-cfg" min="1.00" max="3.00" step="0.05" value="2.00">
+            <div class="param-help">권장 <strong>2.00</strong> (범위 1.0~3.0). 높이면 스타일 지시와 발음을 엄격하게 따르지만 너무 높으면 기계음(금속성)이 섞일 수 있습니다.</div>
           </div>
+
           <div class="param-group">
             <div class="param-label">
               <span>디퓨전 추론 스텝 (Inference Timesteps)</span>
               <span class="param-val" id="vox-steps-val">10</span>
             </div>
-            <input type="range" id="vox-steps" min="4" max="25" step="1" value="10">
+            <input type="range" id="vox-steps" min="4" max="30" step="1" value="10">
+            <div class="param-help">권장 <strong>10</strong> (범위 4~30). 음향을 다듬는 횟수입니다. 초안 확인은 6, 정밀 마스터링은 15~25 스텝을 권장합니다.</div>
           </div>
+
+          <details class="advanced-details">
+            <summary>🔬 고급 품질 보호 및 전처리 옵션</summary>
+            <div class="param-group">
+              <label class="param-toggle-row">
+                <input type="checkbox" id="vox-retry-badcase" checked>
+                <span><strong>이상 발화 자동 재시도 (Retry Badcase · 권장 ON)</strong></span>
+              </label>
+              <div class="param-help">문장이 비정상적으로 길어지거나 발화가 깨졌을 때 자동으로 다시 생성합니다.</div>
+            </div>
+            <div class="param-group">
+              <div class="param-label">
+                <span>최대 재시도 횟수 (Max Retry Times)</span>
+                <span class="param-val" id="vox-retry-max-val">3</span>
+              </div>
+              <input type="range" id="vox-retry-max" min="1" max="5" step="1" value="3">
+              <div class="param-help">권장 <strong>3회</strong>. 이상 발화 감지 시 최대 몇 번까지 재생성할지 정합니다.</div>
+            </div>
+            <div class="param-group">
+              <div class="param-label">
+                <span>비정상 길이 감지 기준 배수 (Ratio Threshold)</span>
+                <span class="param-val" id="vox-retry-ratio-val">6.0</span>
+              </div>
+              <input type="range" id="vox-retry-ratio" min="3.0" max="10.0" step="0.5" value="6.0">
+              <div class="param-help">권장 <strong>6.0</strong>. 글자 수 대비 오디오 길이가 이 배수를 넘기면 헛돌기 오류로 판단해 재시도합니다.</div>
+            </div>
+            <div class="param-group">
+              <label class="param-toggle-row">
+                <input type="checkbox" id="vox-denoise">
+                <span><strong>참조 음성 잡음 제거 (ZipEnhancer Denoise)</strong></span>
+              </label>
+              <div class="param-help">기본 <strong>OFF</strong>. 샘플 녹음본에 배경 잡음·울림이 심할 때만 켜세요. 깨끗한 스튜디오 샘플이면 끄는 편이 더 선명합니다.</div>
+            </div>
+            <div class="param-group" style="margin-bottom: 0;">
+              <label class="param-toggle-row">
+                <input type="checkbox" id="vox-normalize">
+                <span><strong>VoxCPM 내장 텍스트 정규화 (WeText Normalize)</strong></span>
+              </label>
+              <div class="param-help">기본 <strong>OFF</strong>. 상단 '숫자/단위 한글 자동 변환'이 이미 처리하므로, 특수 영문·기호 처리가 필요할 때만 켜세요.</div>
+            </div>
+          </details>
         </div>
 
         <!-- Engine 4: RVC v2 Parameters -->
@@ -1382,11 +1601,96 @@
       }
     }
     bindSlider("cb-exagg", "cb-exagg-val");
+    bindSlider("cb-cfg", "cb-cfg-val");
     bindSlider("cb-temp", "cb-temp-val");
+    bindSlider("cb-rep", "cb-rep-val");
+    bindSlider("cb-minp", "cb-minp-val");
+    bindSlider("cb-topp", "cb-topp-val");
     bindSlider("vox-cfg", "vox-cfg-val");
     bindSlider("vox-steps", "vox-steps-val");
+    bindSlider("vox-retry-max", "vox-retry-max-val");
+    bindSlider("vox-retry-ratio", "vox-retry-ratio-val");
     bindSlider("rvc-pitch", "rvc-pitch-val", " 반음");
     bindSlider("rvc-index", "rvc-index-val");
+
+    function setSliderVal(id, valId, val) {
+      const el = document.getElementById(id);
+      const vEl = document.getElementById(valId);
+      if (el) el.value = val;
+      if (vEl) vEl.textContent = String(val);
+    }
+
+    const CB_PRESETS = {
+      official: {
+        exagg: "0.50", cfg: "0.50", temp: "0.80", rep: "1.20", minp: "0.05", topp: "1.00",
+        desc: "Resemble AI 공식 기본값 (Exaggeration 0.50 · CFG 0.50 · Temp 0.80 · Rep 1.20) — 일반 한국어 내레이션에 가장 안정적인 밸런스입니다."
+      },
+      dramatic: {
+        exagg: "0.75", cfg: "0.30", temp: "0.80", rep: "1.20", minp: "0.05", topp: "1.00",
+        desc: "공식 감정 강조 가이드 (Exaggeration 0.75 + CFG 0.30) — 감정이 커지며 빨라지는 말속도를 낮은 CFG로 안정시켜 드라마틱한 연기에 적합합니다."
+      },
+      calm: {
+        exagg: "0.40", cfg: "0.30", temp: "0.65", rep: "1.30", minp: "0.08", topp: "0.95",
+        desc: "빠른 참조 화자 보정 및 차분한 낭독용 (CFG 0.30 · Temp 0.65) — 톤 흔들림과 단어 뭉개짐을 최소화합니다."
+      },
+      crosslang: {
+        exagg: "0.50", cfg: "0.00", temp: "0.80", rep: "1.20", minp: "0.05", topp: "1.00",
+        desc: "공식 교차 언어 복제 가이드 (CFG 0.00) — 한국어 샘플로 영어/일본어 등을 읽을 때 원어민 발음으로 억양 간섭 없이 생성합니다."
+      }
+    };
+
+    function applyChatterboxPreset(key, btn) {
+      const p = CB_PRESETS[key];
+      if (!p) return;
+      setSliderVal("cb-exagg", "cb-exagg-val", p.exagg);
+      setSliderVal("cb-cfg", "cb-cfg-val", p.cfg);
+      setSliderVal("cb-temp", "cb-temp-val", p.temp);
+      setSliderVal("cb-rep", "cb-rep-val", p.rep);
+      setSliderVal("cb-minp", "cb-minp-val", p.minp);
+      setSliderVal("cb-topp", "cb-topp-val", p.topp);
+      const descEl = document.getElementById("cb-preset-desc");
+      if (descEl) descEl.textContent = p.desc;
+      document.querySelectorAll("#cb-preset-bar .btn-preset").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    const VOX_PRESETS = {
+      official: {
+        cfg: "2.00", steps: "10", retry: true, max: "3", ratio: "6.0", denoise: false, norm: false,
+        desc: "OpenBMB 공식 기본값 (CFG 2.00 · Steps 10 · 이상발화 자동재시도 ON) — 속도와 48kHz 자연스러움의 최적 균형점입니다."
+      },
+      master: {
+        cfg: "2.00", steps: "20", retry: true, max: "3", ratio: "6.0", denoise: false, norm: false,
+        desc: "고품질 마스터링 프리셋 (Steps 20) — 추론 시간은 다소 늘어나지만 디테일한 호흡과 음향 밀도가 한층 더 정교해집니다."
+      },
+      fast: {
+        cfg: "1.80", steps: "6", retry: true, max: "2", ratio: "6.0", denoise: false, norm: false,
+        desc: "초고속 초안 확인용 (CFG 1.80 · Steps 6) — 긴 대본의 톤과 호흡을 빠르게 테스트할 때 유용합니다."
+      },
+      denoise: {
+        cfg: "2.20", steps: "14", retry: true, max: "3", ratio: "6.0", denoise: true, norm: false,
+        desc: "잡음 샘플 클리닝 모드 (ZipEnhancer ON · CFG 2.20) — 생활 소음이나 울림이 섞인 샘플 음성을 정화해 깔끔하게 복제합니다."
+      }
+    };
+
+    function applyVoxPreset(key, btn) {
+      const p = VOX_PRESETS[key];
+      if (!p) return;
+      setSliderVal("vox-cfg", "vox-cfg-val", p.cfg);
+      setSliderVal("vox-steps", "vox-steps-val", p.steps);
+      setSliderVal("vox-retry-max", "vox-retry-max-val", p.max);
+      setSliderVal("vox-retry-ratio", "vox-retry-ratio-val", p.ratio);
+      const retryEl = document.getElementById("vox-retry-badcase");
+      const denoiseEl = document.getElementById("vox-denoise");
+      const normEl = document.getElementById("vox-normalize");
+      if (retryEl) retryEl.checked = p.retry;
+      if (denoiseEl) denoiseEl.checked = p.denoise;
+      if (normEl) normEl.checked = p.norm;
+      const descEl = document.getElementById("vox-preset-desc");
+      if (descEl) descEl.textContent = p.desc;
+      document.querySelectorAll("#vox-preset-bar .btn-preset").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
 
     // Script Counter
     scriptInput.addEventListener("input", () => {
@@ -1852,13 +2156,22 @@
         endpoint = `${API_BASE}/api/generate/chatterbox`;
         fd.append("lang", document.getElementById("cb-lang").value);
         fd.append("exaggeration", document.getElementById("cb-exagg").value);
+        fd.append("cfg_weight", document.getElementById("cb-cfg").value);
         fd.append("temperature", document.getElementById("cb-temp").value);
+        fd.append("repetition_penalty", document.getElementById("cb-rep").value);
+        fd.append("min_p", document.getElementById("cb-minp").value);
+        fd.append("top_p", document.getElementById("cb-topp").value);
       } else if (activeEngine === "voxcpm") {
         endpoint = `${API_BASE}/api/generate/voxcpm`;
         fd.append("mode", document.getElementById("vox-mode").value);
         fd.append("style_prompt", document.getElementById("vox-style").value);
         fd.append("cfg_value", document.getElementById("vox-cfg").value);
         fd.append("timesteps", document.getElementById("vox-steps").value);
+        fd.append("retry_badcase", document.getElementById("vox-retry-badcase").checked ? "true" : "false");
+        fd.append("retry_badcase_max_times", document.getElementById("vox-retry-max").value);
+        fd.append("retry_badcase_ratio_threshold", document.getElementById("vox-retry-ratio").value);
+        fd.append("denoise", document.getElementById("vox-denoise").checked ? "true" : "false");
+        fd.append("normalize", document.getElementById("vox-normalize").checked ? "true" : "false");
       }
 
       try {
@@ -1940,13 +2253,22 @@
           endpoint = `${API_BASE}/api/generate/chatterbox`;
           fd.append("lang", document.getElementById("cb-lang").value);
           fd.append("exaggeration", document.getElementById("cb-exagg").value);
+          fd.append("cfg_weight", document.getElementById("cb-cfg").value);
           fd.append("temperature", document.getElementById("cb-temp").value);
+          fd.append("repetition_penalty", document.getElementById("cb-rep").value);
+          fd.append("min_p", document.getElementById("cb-minp").value);
+          fd.append("top_p", document.getElementById("cb-topp").value);
         } else if (activeEngine === "voxcpm") {
           endpoint = `${API_BASE}/api/generate/voxcpm`;
           fd.append("mode", document.getElementById("vox-mode").value);
           fd.append("style_prompt", document.getElementById("vox-style").value);
           fd.append("cfg_value", document.getElementById("vox-cfg").value);
           fd.append("timesteps", document.getElementById("vox-steps").value);
+          fd.append("retry_badcase", document.getElementById("vox-retry-badcase").checked ? "true" : "false");
+          fd.append("retry_badcase_max_times", document.getElementById("vox-retry-max").value);
+          fd.append("retry_badcase_ratio_threshold", document.getElementById("vox-retry-ratio").value);
+          fd.append("denoise", document.getElementById("vox-denoise").checked ? "true" : "false");
+          fd.append("normalize", document.getElementById("vox-normalize").checked ? "true" : "false");
         }
 
         try {
